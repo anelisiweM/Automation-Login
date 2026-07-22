@@ -1,0 +1,35 @@
+name: Build and Automate Artifacts
+
+# Trigger the automation when code is pushed to the main branch
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-project:
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step 1: Clone the Git repository into the automation runner
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # Step 2: Set up your environment (e.g., Node.js, Python, Java, etc.)
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    # Step 3: Install dependencies and compile the code
+    - name: Install Dependencies & Build
+      run: |
+        npm ci
+        npm run build
+
+    # Step 4: Automate the upload of the built artifact
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: production-build-assets
+        path: dist/                     # The directory containing compiled files
+        retention-days: 30              # How long GitHub stores the files (Default: 90)
