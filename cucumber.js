@@ -1,7 +1,7 @@
 module.exports = {
   default: {
     require: [
-      "hooks/*.ts",
+      "features/support/*.ts",
       "features/step-definitions/*.ts"
     ],
     requireModule: [

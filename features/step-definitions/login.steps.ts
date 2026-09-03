@@ -1,6 +1,6 @@
 import { Given, When, Then } from '@cucumber/cucumber';
-import { CustomWorld } from '../../support/world';
-import { LoginPage } from '../../pages/LoginPage';
+import { CustomWorld } from '../support/world';
+import { LoginPage } from '../../src/pages/LoginPage';
 
 let loginPage: LoginPage;
 

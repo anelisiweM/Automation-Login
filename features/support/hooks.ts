@@ -5,7 +5,7 @@ import { CustomWorld } from '../support/world';
 Before(async function (this: CustomWorld) {
 
     this.browser = await chromium.launch({
-        headless: false
+        headless: process.env.CI === 'true'
     });
 
     this.context = await this.browser.newContext();
